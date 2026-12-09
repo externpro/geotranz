@@ -147,7 +147,11 @@ set(csvHash
 set(csvUrl https://download.osgeo.org/geotiff/tables)
 set(csvDir ${CMAKE_CURRENT_BINARY_DIR}/csv)
 foreach(file hash IN ZIP_LISTS csvFile csvHash)
-  file(DOWNLOAD ${csvUrl}/${file} ${csvDir}/${file} EXPECTED_HASH SHA256=${hash} SHOW_PROGRESS)
+  if(COMMAND ipDownload)
+    ipDownload(${csvUrl}/${file} ${hash} ${csvDir}/${file})
+  else()
+    file(DOWNLOAD ${csvUrl}/${file} ${csvDir}/${file} EXPECTED_HASH SHA256=${hash} SHOW_PROGRESS)
+  endif()
 endforeach()
 #######################################
 add_library(${lib_name} STATIC ${lib_srcs})
